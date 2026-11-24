@@ -6,5 +6,6 @@ urlpatterns = [
     path('news/', include('news.urls')),
     path('managment/',include('managment.urls')),
     path('about_company/',include('about_company.urls')),
-    path('contacts/',include('contacts.urls'))
+    path('contacts/',include('contacts.urls')),
+    path('comments/',include('comments.urls'))
 ]

@@ -2059,3 +2059,228 @@ body > footer {
         text-decoration: underline;
     }
 }
+/* ==========================================================================
+   19а. Форми, кнопки, бейджі, повідомлення (сторінка відгуків)
+   ========================================================================== */
+
+/* Повідомлення Django */
+.msg {
+    margin: 0 0 14px;
+    padding: 14px 18px;
+    color: var(--green-900);
+    background: var(--green-100);
+    border: 1px solid var(--green-200);
+    border-left: 5px solid var(--green-500);
+    border-radius: var(--radius-sm);
+    animation: slideDown 0.45s var(--ease) both;
+}
+
+    .msg.error {
+        color: #8a2a1d;
+        background: #fdecea;
+        border-color: #f3c3bb;
+        border-left-color: #c0392b;
+    }
+
+/* Картка з формою (без підйому при наведенні) */
+.form-card {
+    position: relative;
+    margin: 20px 0;
+    padding: 26px 30px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+    .form-card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(var(--green-400), var(--green-700));
+    }
+
+/* Форми */
+form.form {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.form label {
+    display: block;
+    color: var(--green-800);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+    .form label.check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .form label.check input {
+            width: auto;
+            margin: 0;
+            accent-color: var(--green-500);
+        }
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="number"],
+.form select,
+.form textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 14px;
+    color: var(--text);
+    font: inherit;
+    font-weight: 400;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+    .form input::placeholder,
+    .form textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.7;
+    }
+
+    .form input:focus,
+    .form select:focus,
+    .form textarea:focus {
+        outline: none;
+        border-color: var(--green-500);
+        box-shadow: var(--shadow-glow);
+    }
+
+/* Форма всередині details */
+details > form.form {
+    padding: 18px 24px 22px;
+}
+
+details[open] > form.form {
+    animation: slideDown 0.45s var(--ease) both;
+}
+
+/* Кнопки (доповнення до .btn) */
+button.btn {
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn.btn-green {
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--green-500), var(--green-700));
+    box-shadow: var(--shadow);
+}
+
+    .btn.btn-green:hover {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--green-400), var(--green-600));
+        box-shadow: var(--shadow-lg);
+    }
+
+.btn.btn-danger {
+    color: #ffffff;
+    background: linear-gradient(135deg, #d65745, #a93226);
+    box-shadow: var(--shadow);
+}
+
+    .btn.btn-danger:hover {
+        color: #ffffff;
+        background: linear-gradient(135deg, #e06b5a, #c0392b);
+        box-shadow: 0 12px 26px rgba(192, 57, 43, 0.35);
+    }
+
+.btn.btn-sm {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+}
+
+.btn-link {
+    margin-left: 10px;
+    padding: 0;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color var(--fast) var(--ease);
+}
+
+    .btn-link:hover {
+        color: #c0392b;
+    }
+
+/* Ряд кнопок і відповіді-цитати */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0 6px;
+}
+
+    .actions form,
+    blockquote footer form {
+        display: inline;
+        margin: 0;
+    }
+
+/* Бейджі */
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 12px;
+    color: var(--green-800);
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: var(--green-100);
+    border: 1px solid var(--green-200);
+    border-radius: 999px;
+}
+
+    .badge.rating {
+        color: var(--accent-dark);
+        background: rgba(245, 184, 61, 0.15);
+        border-color: var(--accent);
+    }
+
+    .badge.badge-warn {
+        color: #c0392b;
+        background: rgba(192, 57, 43, 0.10);
+        border-color: rgba(192, 57, 43, 0.35);
+    }
+
+.date {
+    color: var(--muted);
+    font-size: 0.9rem;
+}

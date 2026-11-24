@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-
+{% load custom_filters %}
 {% block content %}
 <section id="current-affairs">
     <h1>Поточні справи</h1>
@@ -8,6 +8,7 @@
     <nav>
         <h2>Зміст</h2>
         <ul>
+            <li><a href="#recent-news">Недавні новини</a></li>
             <li><a href="#projects">Проєкти в роботі</a></li>
             <li><a href="#week">Цього тижня</a></li>
             <li><a href="#roadmap">Плани на квартал</a></li>
@@ -18,7 +19,22 @@
             <li><a href="#cooperation">Співпраця</a></li>
         </ul>
     </nav>
+    <section id="recent-news">
+        <h2>Недавні новини ({{ recent_news|length }})</h2>
 
+        {% if recent_news %}
+        {% for item in recent_news %}
+        <article>
+
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.description }}</p>
+            <p><small>{{ item.date|format_data }}</small></p>
+        </article>
+        {% endfor %}
+        {% else %}
+        <p>Новин поки немає.</p>
+        {% endif %}
+    </section>
     <section id="projects">
         <h2>Проєкти в роботі</h2>
 

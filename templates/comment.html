@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section id="comments-page">
+    <h1>Відгуки</h1>
+    <p>Тут ви можете залишити відгук про нашу роботу, оцінити її та прочитати, що пишуть інші.</p>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <nav>
+        <h2>Зміст</h2>
+        <ul>
+            <li><a href="#stats">Статистика</a></li>
+            <li><a href="#new-comment">Залишити відгук</a></li>
+            <li><a href="#list">Усі відгуки</a></li>
+            <li><a href="#categories">Категорії</a></li>
+        </ul>
+    </nav>
+
+    <section id="stats">
+        <h2>Статистика</h2>
+        <ul>
+            <li><b>{{ comments|length }}</b>відгуків</li>
+            <li><b>{{ avg_rating }}</b>середня оцінка</li>
+            <li><b>{{ categories|length }}</b>категорій</li>
+        </ul>
+    </section>
+
+    <section id="new-comment">
+        <h2>Залишити відгук</h2>
+        <div class="form-card">
+            <form method="POST" action="" class="form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_comment">
+
+                <div class="form-grid">
+                    <label>
+                        Ім'я *
+                        <input type="text" name="name" maxlength="100" placeholder="Олександр" required>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" placeholder="user@example.com">
+                    </label>
+                </div>
+
+                <div class="form-grid">
+                    <label>
+                        Оцінка (1–5) *
+                        <input type="number" name="rating" min="1" max="5" value="5" required>
+                    </label>
+                    <label>
+                        Категорія
+                        <select name="category_id">
+                            <option value="">— без категорії —</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Текст відгуку *
+                    <textarea name="description" placeholder="Розкажіть про свій досвід..." required></textarea>
+                </label>
+
+                <label class="check">
+                    <input type="checkbox" name="is_published" checked>
+                    Опубліковано
+                </label>
+
+                <div>
+                    <button type="submit" class="btn btn-green">Надіслати відгук</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="list">
+        <h2>Усі відгуки</h2>
+
+        <div class="form form-grid">
+            <label>
+                Пошук
+                <input type="text" id="search" placeholder="Ім'я або текст відгуку...">
+            </label>
+            <label>
+                Категорія
+                <select id="filter-category">
+                    <option value="">Усі категорії</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <p class="date" id="found"></p>
+
+        {% for comment in comments %}
+        <article data-category="{{ comment.category_id|default_if_none:'' }}">
+            <h3>{{ comment.name }}</h3>
+            <p class="meta">
+                <span class="badge rating">★ {{ comment.rating }}/5</span>
+                {% if comment.category %}<span class="badge">{{ comment.category.name }}</span>{% endif %}
+                {% if not comment.is_published %}<span class="badge badge-warn">Приховано</span>{% endif %}
+                {% if comment.reports_count %}<span class="badge badge-warn">Скарг: {{ comment.reports_count }}</span>{% endif %}
+                <span class="date">{{ comment.created_at|date:"d.m.Y H:i" }}</span>
+            </p>
+            <p class="comment-text">{{ comment.description|linebreaksbr }}</p>
+
+            <div class="actions">
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="react">
+                    <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                    <button type="submit" class="btn btn-green btn-sm">▲ Корисно ({{ comment.reactions_count }})</button>
+                </form>
+                <form method="POST" action="" onsubmit="return confirm('Видалити відгук від «{{ comment.name|escapejs }}» разом з відповідями?');">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="delete_comment">
+                    <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                </form>
+            </div>
+
+            {% for answer in comment.answers.all %}
+            <blockquote>
+                <p>{{ answer.description|linebreaksbr }}</p>
+                <footer>
+                    — {{ answer.name }}, {{ answer.created_at|date:"d.m.Y H:i" }}
+                    {% if not answer.is_published %}<span class="badge badge-warn">Приховано</span>{% endif %}
+                    <form method="POST" action="" onsubmit="return confirm('Видалити відповідь?');">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="delete_answer">
+                        <input type="hidden" name="answer_id" value="{{ answer.id }}">
+                        <button type="submit" class="btn-link">видалити</button>
+                    </form>
+                </footer>
+            </blockquote>
+
+            <details>
+                <summary>Редагувати відповідь ({{ answer.name }})</summary>
+                <form method="POST" action="" class="form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_answer">
+                    <input type="hidden" name="answer_id" value="{{ answer.id }}">
+                    <label>
+                        Ім'я
+                        <input type="text" name="name" maxlength="100" value="{{ answer.name }}" required>
+                    </label>
+                    <label>
+                        Відповідь
+                        <textarea name="description" required>{{ answer.description }}</textarea>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="is_published" {% if answer.is_published %}checked{% endif %}>
+                        Опубліковано
+                    </label>
+                    <div><button type="submit" class="btn btn-green btn-sm">Зберегти відповідь</button></div>
+                </form>
+            </details>
+            {% endfor %}
+
+            <details>
+                <summary>Відповісти ({{ comment.answers.all|length }})</summary>
+                <form method="POST" action="" class="form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="create_answer">
+                    <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                    <label>
+                        Ваше ім'я *
+                        <input type="text" name="name" maxlength="100" required>
+                    </label>
+                    <label>
+                        Відповідь *
+                        <textarea name="description" required></textarea>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="is_published" checked>
+                        Опубліковано
+                    </label>
+                    <div><button type="submit" class="btn btn-green btn-sm">Надіслати відповідь</button></div>
+                </form>
+            </details>
+
+            <details>
+                <summary>Редагувати</summary>
+                <form method="POST" action="" class="form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="update_comment">
+                    <input type="hidden" name="comment_id" value="{{ comment.id }}">
+
+                    <div class="form-grid">
+                        <label>
+                            Ім'я
+                            <input type="text" name="name" maxlength="100" value="{{ comment.name }}" required>
+                        </label>
+                        <label>
+                            Email
+                            <input type="email" name="email" value="{{ comment.email }}">
+                        </label>
+                    </div>
+                    <div class="form-grid">
+                        <label>
+                            Оцінка (1–5)
+                            <input type="number" name="rating" min="1" max="5" value="{{ comment.rating }}" required>
+                        </label>
+                        <label>
+                            Категорія
+                            <select name="category_id">
+                                <option value="">— без категорії —</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if comment.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                    </div>
+                    <label>
+                        Текст
+                        <textarea name="description" required>{{ comment.description }}</textarea>
+                    </label>
+                    <label class="check">
+                        <input type="checkbox" name="is_published" {% if comment.is_published %}checked{% endif %}>
+                        Опубліковано
+                    </label>
+                    <div><button type="submit" class="btn btn-green btn-sm">Зберегти зміни</button></div>
+                </form>
+            </details>
+
+            <details>
+                <summary>Поскаржитися</summary>
+                <form method="POST" action="" class="form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="report">
+                    <input type="hidden" name="comment_id" value="{{ comment.id }}">
+                    <label>
+                        Причина
+                        <select name="reason" required>
+                            <option value="spam">Спам</option>
+                            <option value="abuse">Образи</option>
+                            <option value="fake">Фейковий відгук</option>
+                            <option value="other" selected>Інше</option>
+                        </select>
+                    </label>
+                    <label>
+                        Подробиці
+                        <textarea name="details" placeholder="Що саме не так?"></textarea>
+                    </label>
+                    <div><button type="submit" class="btn btn-danger btn-sm">Надіслати скаргу</button></div>
+                </form>
+            </details>
+        </article>
+        {% empty %}
+        <p>Відгуків поки немає. Станьте першим!</p>
+        {% endfor %}
+    </section>
+
+    <section id="categories">
+        <h2>Категорії</h2>
+        <p class="meta">
+            {% for cat in categories %}
+            <span class="badge">{{ cat.name }} · {{ cat.comments_count }}</span>
+            {% empty %}
+            <span class="date">Категорій поки немає.</span>
+            {% endfor %}
+        </p>
+
+        <details>
+            <summary>Додати категорію</summary>
+            <form method="POST" action="" class="form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="create_category">
+                <label>
+                    Назва *
+                    <input type="text" name="name" maxlength="100" placeholder="Підтримка" required>
+                </label>
+                <label>
+                    Slug
+                    <input type="text" name="slug" maxlength="50" placeholder="залиште порожнім: створиться з назви">
+                </label>
+                <label>
+                    Опис
+                    <textarea name="description" placeholder="Про що ця категорія"></textarea>
+                </label>
+                <label class="check">
+                    <input type="checkbox" name="is_active" checked>
+                    Активна
+                </label>
+                <div><button type="submit" class="btn btn-green btn-sm">Створити категорію</button></div>
+            </form>
+        </details>
+    </section>
+</section>
+
+<script>
+    (function () {
+        const search = document.getElementById('search');
+        const category = document.getElementById('filter-category');
+        const found = document.getElementById('found');
+        const cards = document.querySelectorAll('#list > article');
+
+        function applyFilter() {
+            const q = search.value.trim().toLowerCase();
+            const cat = category.value;
+            let visible = 0;
+
+            cards.forEach(card => {
+                const text = (
+                    card.querySelector('h3').textContent + ' ' +
+                    card.querySelector('.comment-text').textContent
+                ).toLowerCase();
+
+                const show = text.includes(q) && (!cat || card.dataset.category === cat);
+                card.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+
+            found.textContent = (q || cat) ? `Знайдено: ${visible} з ${cards.length}` : '';
+        }
+
+        search.addEventListener('input', applyFilter);
+        category.addEventListener('change', applyFilter);
+
+        // Повідомлення Django зникають через 5 секунд
+        document.querySelectorAll('.msg').forEach(msg => {
+            setTimeout(() => {
+                msg.style.transition = 'opacity 0.5s';
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            }, 5000);
+        });
+    })();
+</script>
+{% endblock %}

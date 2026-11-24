@@ -27,7 +27,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = '1efe315e-e867-436a-882e-a8ee8e0519cf'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['company-in-django.onrender.com', '.onrender.com', '127.0.0.1', 'localhost']
 
@@ -43,7 +43,9 @@ INSTALLED_APPS = [
     'news',
     'managment',
     'contacts',
-    'about_company'
+    'about_company',
+    'filter',
+    'comments',
 ]
 
 # Middleware framework

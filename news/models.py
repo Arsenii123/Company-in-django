@@ -1,3 +1,9 @@
-from django.db import models
+from dataclasses import dataclass
 
-# Create your models here.
+@dataclass
+class News:
+    name:str
+    description: str
+    date: str
+    contact: str = "+38 (000) 000-00-00"
+    email: str = "jobs@comd.example"
