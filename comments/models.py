@@ -9,6 +9,7 @@ class Category(models.Model):
     is_active = models.BooleanField(default=True, verbose_name="Active")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
 
+
     class Meta:
         verbose_name = "Category"
         verbose_name_plural = "Categories"
@@ -36,6 +37,7 @@ class Comment(models.Model):
     )
     is_published = models.BooleanField(default=True, verbose_name="Published")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+    session_key = models.CharField(max_length=40, blank=True, default="", editable=False)
 
     class Meta:
         verbose_name = "Comment"
@@ -57,6 +59,7 @@ class Answer(models.Model):
     description = models.TextField(verbose_name="Message")
     is_published = models.BooleanField(default=True, verbose_name="Published")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Created")
+    session_key = models.CharField(max_length=40, blank=True, default="", editable=False)
 
     class Meta:
         verbose_name = "Answer"

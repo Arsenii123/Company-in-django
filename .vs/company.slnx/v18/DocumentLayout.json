@@ -3,20 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:comments\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\comment.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:templates\\comment.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:comments\\views.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\base.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:templates\\base.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:comments\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\comment.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:templates\\comment.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:about_company\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\base.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:templates\\base.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\company\\urls.py||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -77,10 +81,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\contacts\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}",
       "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:contacts\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|solutionrelative:about_company\\models.py||{8B382828-6202-11D1-8870-0000F87579D2}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B8547BFF-49E5-46C2-86B4-A80B3DCBF654}|company.pyproj|C:\\Users\\PC\\Desktop\\python\\itstep\\company\\filter\\templatetags\\custom_filters.py||{8B382828-6202-11D1-8870-0000F87579D2}",
@@ -170,7 +170,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -182,59 +182,46 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "urls.py",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\urls.py",
-              "RelativeDocumentMoniker": "comments\\urls.py",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\urls.py",
-              "RelativeToolTip": "comments\\urls.py",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-24T14:33:23.051Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
               "Title": "views.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\views.py",
               "RelativeDocumentMoniker": "comments\\views.py",
               "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\views.py",
               "RelativeToolTip": "comments\\views.py",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIUAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAJ8AAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
               "WhenOpened": "2026-11-21T21:22:51.229Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "comment.html",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\comment.html",
               "RelativeDocumentMoniker": "templates\\comment.html",
               "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\comment.html",
               "RelativeToolTip": "templates\\comment.html",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAswNYAAAA3AAAAAAAAAA==",
+              "ViewState": "AgIAAGUAAAAAAAAAAAAswH8AAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-11-21T21:20:45.262Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "models.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\models.py",
               "RelativeDocumentMoniker": "comments\\models.py",
               "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\models.py",
               "RelativeToolTip": "comments\\models.py",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABQAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAD0AAABZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
               "WhenOpened": "2026-11-21T12:03:18.066Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "views.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\views.py",
               "RelativeDocumentMoniker": "about_company\\views.py",
@@ -242,12 +229,11 @@
               "RelativeToolTip": "about_company\\views.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-08T14:35:41.105Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T14:35:41.105Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "contacts.html",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\contacts.html",
               "RelativeDocumentMoniker": "templates\\contacts.html",
@@ -255,12 +241,11 @@
               "RelativeToolTip": "templates\\contacts.html",
               "ViewState": "AgIAAAoAAAAAAAAAAAAswBgAAABOAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-11-08T14:32:40.787Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T14:32:40.787Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "models.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\managment\\models.py",
               "RelativeDocumentMoniker": "managment\\models.py",
@@ -268,12 +253,11 @@
               "RelativeToolTip": "managment\\models.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-08T14:11:10.552Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T14:11:10.552Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "views.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\company\\views.py",
               "RelativeDocumentMoniker": "company\\views.py",
@@ -281,12 +265,11 @@
               "RelativeToolTip": "company\\views.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-07T16:29:28.663Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:29:28.663Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "urls.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\company\\urls.py",
               "RelativeDocumentMoniker": "company\\urls.py",
@@ -294,12 +277,11 @@
               "RelativeToolTip": "company\\urls.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-07T16:06:37.279Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:06:37.279Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "settings.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\company\\settings.py",
               "RelativeDocumentMoniker": "company\\settings.py",
@@ -307,12 +289,11 @@
               "RelativeToolTip": "company\\settings.py",
               "ViewState": "AgIAABgAAAAAAAAAAAAAACkAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-07T16:06:07.969Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:06:07.969Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "base.html",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\base.html",
               "RelativeDocumentMoniker": "templates\\base.html",
@@ -320,12 +301,11 @@
               "RelativeToolTip": "templates\\base.html",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-11-07T16:07:28.492Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T16:07:28.492Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "urls.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\managment\\urls.py",
               "RelativeDocumentMoniker": "managment\\urls.py",
@@ -333,12 +313,36 @@
               "RelativeToolTip": "managment\\urls.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-08T14:18:57.88Z",
+              "WhenOpened": "2026-11-08T14:18:57.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "models.py",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\models.py",
+              "RelativeDocumentMoniker": "about_company\\models.py",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\models.py",
+              "RelativeToolTip": "about_company\\models.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-11-19T16:40:55.985Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 6,
+              "Title": "urls.py",
+              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\urls.py",
+              "RelativeDocumentMoniker": "comments\\urls.py",
+              "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\urls.py",
+              "RelativeToolTip": "comments\\urls.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-11-24T14:33:23.051Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "currentaffairs.html",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\templates\\currentaffairs.html",
               "RelativeDocumentMoniker": "templates\\currentaffairs.html",
@@ -346,12 +350,11 @@
               "RelativeToolTip": "templates\\currentaffairs.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-11-07T17:14:07.913Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-07T17:14:07.913Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "style.css",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\static\\css\\style.css",
               "RelativeDocumentMoniker": "static\\css\\style.css",
@@ -359,8 +362,7 @@
               "RelativeToolTip": "static\\css\\style.css",
               "ViewState": "AgIAANEIAAAAAAAAAAAAAOYIAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-11-08T14:53:25.95Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T14:53:25.95Z"
             },
             {
               "$type": "Document",
@@ -388,7 +390,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "views.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\managment\\views.py",
               "RelativeDocumentMoniker": "managment\\views.py",
@@ -396,8 +398,7 @@
               "RelativeToolTip": "managment\\views.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAxAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-08T14:11:17.487Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T14:11:17.487Z"
             },
             {
               "$type": "Document",
@@ -427,18 +428,6 @@
               "$type": "Document",
               "DocumentIndex": 19,
               "Title": "models.py",
-              "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\models.py",
-              "RelativeDocumentMoniker": "about_company\\models.py",
-              "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\about_company\\models.py",
-              "RelativeToolTip": "about_company\\models.py",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-19T16:40:55.985Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "models.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\contacts\\models.py",
               "RelativeDocumentMoniker": "contacts\\models.py",
               "ToolTip": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\contacts\\models.py",
@@ -449,7 +438,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "views.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\contacts\\views.py",
               "RelativeDocumentMoniker": "contacts\\views.py",
@@ -457,12 +446,11 @@
               "RelativeToolTip": "contacts\\views.py",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
-              "WhenOpened": "2026-11-08T14:38:12.325Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-08T14:38:12.325Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "apps.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\comments\\apps.py",
               "RelativeDocumentMoniker": "comments\\apps.py",
@@ -474,7 +462,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "models.py",
               "DocumentMoniker": "C:\\Users\\PC\\Desktop\\python\\itstep\\company\\news\\models.py",
               "RelativeDocumentMoniker": "news\\models.py",

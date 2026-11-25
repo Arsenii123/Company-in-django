@@ -6,6 +6,14 @@ from django.utils.text import slugify
 
 from comments.models import Answer, Category, Comment, Reaction, Report
 
+def get_session_key(request):
+    if not request.session.session_key:
+        request.session.create()
+    return request.session.session_key
+
+
+def is_owner(request, comment):
+    return bool(comment.session_key) and comment.session_key == request.session.session_key
 
 def save_or_error(request, obj, ok_text):
     """Перевіряє валідатори моделі (рейтинг 1-5, унікальність, choices) і зберігає."""
@@ -44,23 +52,30 @@ def crud(request):
                 rating=request.POST.get("rating") or None,
                 category_id=request.POST.get("category_id") or None,
                 is_published=request.POST.get("is_published") == "on",
+                session_key=get_session_key(request),
             )
             save_or_error(request, comment, "Відгук успішно додано!")
 
         elif action == "update_comment":
             comment = get_object_or_404(Comment, id=request.POST.get("comment_id"))
-            comment.name = request.POST.get("name", "").strip()
-            comment.email = request.POST.get("email", "").strip()
-            comment.rating = request.POST.get("rating") or None
-            comment.category_id = request.POST.get("category_id") or None
-            comment.description = request.POST.get("description", "").strip()
-            comment.is_published = request.POST.get("is_published") == "on"
-            save_or_error(request, comment, "Відгук успішно оновлено!")
+            if not is_owner(request, comment):
+              messages.error(request, "Ви можете змінювати лише власні відгуки.")
+            else:
+              comment.name = request.POST.get("name", "").strip()
+              comment.email = request.POST.get("email", "").strip()
+              comment.rating = request.POST.get("rating") or None
+              comment.category_id = request.POST.get("category_id") or None
+              comment.description = request.POST.get("description", "").strip()
+              comment.is_published = request.POST.get("is_published") == "on"
+              save_or_error(request, comment, "Відгук успішно оновлено!")
 
         elif action == "delete_comment":
             comment = get_object_or_404(Comment, id=request.POST.get("comment_id"))
-            comment.delete()  # відповіді, реакції та скарги видаляються каскадом
-            messages.success(request, "Відгук видалено разом з відповідями.")
+            if not is_owner(request, comment):
+              messages.error(request, "Ви можете видаляти лише власні відгуки.")
+            else:
+              comment.delete()
+              messages.success(request, "Відгук видалено разом з відповідями.")
 
         # ---------- ANSWER ----------
         elif action == "create_answer":
@@ -70,20 +85,27 @@ def crud(request):
                 name=request.POST.get("name", "").strip(),
                 description=request.POST.get("description", "").strip(),
                 is_published=request.POST.get("is_published") == "on",
+                session_key=get_session_key(request),
             )
             save_or_error(request, answer, "Відповідь успішно додано!")
 
         elif action == "update_answer":
             answer = get_object_or_404(Answer, id=request.POST.get("answer_id"))
-            answer.name = request.POST.get("name", "").strip()
-            answer.description = request.POST.get("description", "").strip()
-            answer.is_published = request.POST.get("is_published") == "on"
-            save_or_error(request, answer, "Відповідь успішно оновлено!")
+            if not is_owner(request, comment):
+              messages.error(request, "Ви можете змінювати лише власні відповіді.")
+            else:
+              answer.name = request.POST.get("name", "").strip()
+              answer.description = request.POST.get("description", "").strip()
+              answer.is_published = request.POST.get("is_published") == "on"
+              save_or_error(request, answer, "Відповідь успішно оновлено!")
 
         elif action == "delete_answer":
-            answer = get_object_or_404(Answer, id=request.POST.get("answer_id"))
-            answer.delete()
-            messages.success(request, "Відповідь видалено.")
+            if not is_owner(request,comment):
+                messsages.error(request,"Ви можете видаляти лише власні відповіді")
+            else:
+              answer = get_object_or_404(Answer, id=request.POST.get("answer_id"))
+              answer.delete()
+              messages.success(request, "Відповідь видалено.")
 
         # ---------- REACTION (повторне натискання знімає реакцію) ----------
         elif action == "react":
@@ -135,4 +157,5 @@ def crud(request):
         "comments": comments,
         "categories": categories,
         "avg_rating": round(avg, 1) if avg else "—",
+        "session_key": request.session.session_key,
     })

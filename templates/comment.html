@@ -120,12 +120,15 @@
                     <input type="hidden" name="comment_id" value="{{ comment.id }}">
                     <button type="submit" class="btn btn-green btn-sm">▲ Корисно ({{ comment.reactions_count }})</button>
                 </form>
+                {% if comment.session_key and comment.session_key == session_key %}
                 <form method="POST" action="" onsubmit="return confirm('Видалити відгук від «{{ comment.name|escapejs }}» разом з відповідями?');">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="delete_comment">
                     <input type="hidden" name="comment_id" value="{{ comment.id }}">
                     <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
                 </form>
+                {% endif %}
+
             </div>
 
             {% for answer in comment.answers.all %}
@@ -134,15 +137,18 @@
                 <footer>
                     — {{ answer.name }}, {{ answer.created_at|date:"d.m.Y H:i" }}
                     {% if not answer.is_published %}<span class="badge badge-warn">Приховано</span>{% endif %}
+                    {% if comment.session_key and comment.session_key == session_key %}
                     <form method="POST" action="" onsubmit="return confirm('Видалити відповідь?');">
                         {% csrf_token %}
                         <input type="hidden" name="action" value="delete_answer">
                         <input type="hidden" name="answer_id" value="{{ answer.id }}">
                         <button type="submit" class="btn-link">видалити</button>
                     </form>
+                    {% endif %}
+
                 </footer>
             </blockquote>
-
+            {% if comment.session_key and comment.session_key == session_key %}
             <details>
                 <summary>Редагувати відповідь ({{ answer.name }})</summary>
                 <form method="POST" action="" class="form">
@@ -164,6 +170,7 @@
                     <div><button type="submit" class="btn btn-green btn-sm">Зберегти відповідь</button></div>
                 </form>
             </details>
+            {% endif %}
             {% endfor %}
 
             <details>
@@ -187,7 +194,7 @@
                     <div><button type="submit" class="btn btn-green btn-sm">Надіслати відповідь</button></div>
                 </form>
             </details>
-
+            {% if comment.session_key and comment.session_key == session_key %}
             <details>
                 <summary>Редагувати</summary>
                 <form method="POST" action="" class="form">
@@ -231,6 +238,8 @@
                     <div><button type="submit" class="btn btn-green btn-sm">Зберегти зміни</button></div>
                 </form>
             </details>
+            {% endif %}
+
 
             <details>
                 <summary>Поскаржитися</summary>
