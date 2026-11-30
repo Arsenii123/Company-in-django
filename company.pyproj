@@ -40,6 +40,9 @@
     <Compile Include="about_company\views.py" />
     <Compile Include="about_company\__init__.py" />
     <Compile Include="comments\admin.py" />
+    <Compile Include="comments\api_views.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="comments\apps.py" />
     <Compile Include="comments\migrations\__init__.py" />
     <Compile Include="comments\models.py" />
