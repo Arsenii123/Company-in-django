@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'about_company',
     'filter',
     'comments',
+    'register',
 ]
 
 # Middleware framework

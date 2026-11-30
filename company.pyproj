@@ -94,6 +94,19 @@
     <Compile Include="news\tests.py" />
     <Compile Include="news\views.py" />
     <Compile Include="news\__init__.py" />
+    <Compile Include="register\admin.py" />
+    <Compile Include="register\apps.py" />
+    <Compile Include="register\form.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="register\migrations\__init__.py" />
+    <Compile Include="register\models.py" />
+    <Compile Include="register\tests.py" />
+    <Compile Include="register\urls.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="register\views.py" />
+    <Compile Include="register\__init__.py" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="requirements.txt" />
@@ -106,8 +119,11 @@
     <Content Include="templates\contacts.html" />
     <Content Include="templates\currentaffairs.html" />
     <Content Include="templates\history.html" />
+    <Content Include="templates\info.html" />
     <Content Include="templates\managment.html" />
     <Content Include="templates\news.html" />
+    <Content Include="templates\register.html" />
+    <Content Include="templates\login.html" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="about_company\" />
@@ -122,6 +138,8 @@
     <Folder Include="filter\templatetags\" />
     <Folder Include="managment\" />
     <Folder Include="managment\migrations\" />
+    <Folder Include="register\" />
+    <Folder Include="register\migrations\" />
     <Folder Include="static\" />
     <Folder Include="news\" />
     <Folder Include="news\migrations\" />

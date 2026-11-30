@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Вхід{% endblock %}
+
+{% block content %}
+<section id="login">
+    <h1>Вхід</h1>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+    {% endif %}
+
+    <div class="form-card auth-card">
+        <form method="post" id="login-form" class="form" novalidate>
+            {% csrf_token %}
+
+            {% for error in form.non_field_errors %}
+            <div class="msg error">{{ error }}</div>
+            {% endfor %}
+
+            {% for field in form %}
+            <div class="field">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.help_text %}
+                <div class="hint">{{ field.help_text|safe }}</div>
+                {% endif %}
+                {% for error in field.errors %}
+                <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-green">Увійти</button>
+            </div>
+        </form>
+
+        <p class="auth-switch">
+            Немає акаунту? <a href="{% url 'register' %}">Зареєструватися</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

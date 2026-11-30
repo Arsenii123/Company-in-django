@@ -7,5 +7,6 @@ urlpatterns = [
     path('managment/',include('managment.urls')),
     path('about_company/',include('about_company.urls')),
     path('contacts/',include('contacts.urls')),
-    path('comments/',include('comments.urls'))
+    path('comments/',include('comments.urls')),
+    path('register/',include('register.urls'))
 ]
