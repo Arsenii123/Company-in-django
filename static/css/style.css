@@ -2425,4 +2425,357 @@ button.btn {
     }
 }
 
-   
+/* ==========================================================================
+   24. Сторінка «Відгуки»
+   ========================================================================== */
+
+/* --- Сітка полів у формах --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.form label.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+    .form label.check input {
+        margin: 0;
+    }
+
+.form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Форми на сторінці відгуків: карткою стає #new-comment */
+#new-comment .form-card,
+#categories .form-card {
+    max-width: 100%;
+}
+
+/* --- Кнопки: маленькі, не на всю ширину --- */
+.btn.btn-sm,
+.btn.btn-green.btn-sm {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 8px 18px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+
+    .btn.btn-sm:hover,
+    .btn.btn-green.btn-sm:hover {
+        transform: translateY(-2px);
+    }
+
+/* Кнопка-посилання («видалити» у відповіді) */
+.btn-link {
+    padding: 0;
+    color: #c0392b;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+    .btn-link:hover {
+        color: #e06b5a;
+    }
+
+/* --- Бейджі та мета-рядок --- */
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    color: var(--green-800);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+    background: var(--green-100);
+    border: 1px solid var(--green-200);
+    border-radius: 999px;
+}
+
+    .badge.rating {
+        color: #7a5200;
+        background: #fff3d1;
+        border-color: #f3d98b;
+    }
+
+    .badge.badge-warn {
+        color: #8a2a1d;
+        background: #fdecea;
+        border-color: #f3c3bb;
+    }
+
+.date {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* --- Статистика зверху --- */
+#stats li {
+    padding: 24px 16px;
+}
+
+/* --- Пошук і фільтр --- */
+#list > .form-grid {
+    padding: 20px 22px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+#found {
+    margin: 10px 4px 0;
+}
+
+/* --- Картка відгуку --- */
+#list article {
+    padding: 24px 28px;
+}
+
+    #list article:hover {
+        transform: translateY(-3px);
+    }
+
+    #list article > h3 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+        font-size: 1.25rem;
+    }
+
+        /* Кружечок з першою літерою імені не потрібен у HTML: робимо його точкою */
+        #list article > h3::before {
+            content: "";
+            flex: 0 0 auto;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, var(--green-400), var(--green-800));
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px var(--green-100);
+        }
+
+.comment-text {
+    margin: 0 0 16px;
+    padding: 14px 18px;
+    color: var(--text);
+    line-height: 1.65;
+    background: var(--green-50);
+    border-left: 3px solid var(--green-300);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* Ряд кнопок під відгуком */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+}
+
+    .actions form {
+        margin: 0;
+    }
+
+/* --- Відповіді --- */
+#list blockquote {
+    margin: 14px 0 10px 18px;
+    padding: 16px 20px 14px 52px;
+    border-left-width: 4px;
+}
+
+    #list blockquote::before {
+        left: 12px;
+        top: 2px;
+        font-size: 3.2rem;
+    }
+
+    #list blockquote:hover {
+        transform: translateX(4px);
+    }
+
+    #list blockquote p {
+        margin-bottom: 8px;
+        font-size: 0.98rem;
+        font-style: normal;
+    }
+
+    #list blockquote footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        font-size: 0.85rem;
+    }
+
+        #list blockquote footer form {
+            display: inline;
+            margin: 0;
+        }
+
+/* --- Розкривні форми (відповісти / редагувати / поскаржитись) --- */
+#list article details {
+    margin: 10px 0 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+    #list article details[open] {
+        background: var(--card);
+        box-shadow: var(--shadow-glow);
+    }
+
+#list article summary {
+    padding: 11px 52px 11px 18px;
+    font-size: 0.92rem;
+}
+
+    #list article summary::before,
+    #list article summary::after {
+        right: 20px;
+        width: 13px;
+    }
+
+#list article details > form.form {
+    padding: 18px 20px 20px;
+    animation: slideDown 0.4s var(--ease) both;
+}
+
+/* вкладена форма редагування відповіді, що стоїть після цитати */
+#list blockquote + details {
+    margin-left: 18px;
+}
+
+/* --- Категорії --- */
+#categories ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+#categories li {
+    margin: 0;
+    padding: 8px 18px;
+    color: var(--green-800);
+    font-weight: 600;
+    background: var(--green-100);
+    border: 1px solid var(--green-200);
+    border-radius: 999px;
+    transition: transform var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+    #categories li:hover {
+        transform: translateY(-2px);
+        background: var(--green-200);
+    }
+
+/* --- Повідомлення, що зникають --- */
+.msg.success {
+    color: var(--green-900);
+}
+
+.msg {
+    transition: opacity 0.5s var(--ease);
+}
+
+/* --- Адаптивність --- */
+@media (max-width: 720px) {
+    #list article {
+        padding: 18px 16px;
+    }
+
+    #list blockquote,
+    #list blockquote + details {
+        margin-left: 0;
+    }
+
+    .form-card {
+        padding: 20px 18px;
+    }
+
+    .actions .btn.btn-sm {
+        flex: 1 1 auto;
+    }
+}
+
+/* --- Темна тема --- */
+@media (prefers-color-scheme: dark) {
+    .form label,
+    .badge {
+        color: var(--green-200);
+    }
+
+    .form input:focus,
+    .form select:focus,
+    .form textarea:focus {
+        background: var(--card);
+    }
+
+    .form input::placeholder,
+    .form textarea::placeholder {
+        color: var(--muted);
+    }
+
+    .msg {
+        color: var(--green-200);
+    }
+
+        .msg.error {
+            color: #ffb4a8;
+            background: #3a1b17;
+            border-color: #6b2f27;
+        }
+
+    .badge.rating {
+        color: #ffd978;
+        background: #3a2f10;
+        border-color: #6b5517;
+    }
+
+    .badge.badge-warn {
+        color: #ffb4a8;
+        background: #3a1b17;
+        border-color: #6b2f27;
+    }
+
+    .field-error {
+        color: #ff8a7a;
+    }
+
+    .form-card.auth-card {
+        background: var(--card);
+    }
+
+    #categories li {
+        color: var(--green-200);
+    }
+}   
