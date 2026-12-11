@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<section id="project">
+    <h1>{{ project.title }}</h1>
+
+    <img src="{{ project.image.url }}" alt="{{ project.title }}" class="project-cover">
+
+    <p class="meta">
+        <span class="badge">{{ project.get_status_display }}</span>
+        {% if project.client %}<span class="badge">Замовник: {{ project.client }}</span>{% endif %}
+        {% if project.start_date %}
+        <span class="date">
+            {{ project.start_date|date:"d.m.Y" }}{% if project.end_date %} — {{ project.end_date|date:"d.m.Y" }}{% endif %}
+        </span>
+        {% endif %}
+    </p>
+
+    <p>{{ project.description|linebreaks }}</p>
+
+    {% if project.url %}
+    <p><a href="{{ project.url }}" target="_blank" rel="noopener">Відкрити проект ↗</a></p>
+    {% endif %}
+
+    <p><a href="{% url 'projects' %}">← До всіх проектів</a></p>
+</section>
+{% endblock %}

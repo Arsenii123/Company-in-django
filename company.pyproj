@@ -46,6 +46,9 @@
     <Compile Include="comments\apps.py" />
     <Compile Include="comments\migrations\__init__.py" />
     <Compile Include="comments\models.py" />
+    <Compile Include="comments\serializers.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="comments\tests.py" />
     <Compile Include="comments\urls.py">
       <SubType>Code</SubType>
@@ -97,6 +100,16 @@
     <Compile Include="news\tests.py" />
     <Compile Include="news\views.py" />
     <Compile Include="news\__init__.py" />
+    <Compile Include="projects\admin.py" />
+    <Compile Include="projects\apps.py" />
+    <Compile Include="projects\migrations\__init__.py" />
+    <Compile Include="projects\models.py" />
+    <Compile Include="projects\tests.py" />
+    <Compile Include="projects\urls.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="projects\views.py" />
+    <Compile Include="projects\__init__.py" />
     <Compile Include="register\admin.py" />
     <Compile Include="register\apps.py" />
     <Compile Include="register\form.py">
@@ -125,6 +138,8 @@
     <Content Include="templates\info.html" />
     <Content Include="templates\managment.html" />
     <Content Include="templates\news.html" />
+    <Content Include="templates\projects.html" />
+    <Content Include="templates\project_detail.html" />
     <Content Include="templates\register.html" />
     <Content Include="templates\login.html" />
   </ItemGroup>
@@ -141,6 +156,8 @@
     <Folder Include="filter\templatetags\" />
     <Folder Include="managment\" />
     <Folder Include="managment\migrations\" />
+    <Folder Include="projects\" />
+    <Folder Include="projects\migrations\" />
     <Folder Include="register\" />
     <Folder Include="register\migrations\" />
     <Folder Include="static\" />

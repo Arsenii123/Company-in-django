@@ -16,6 +16,7 @@
         <a href="{% url 'about_company'%}">Про компанію</a>
         <a href="{% url 'contacts' %}">Контакти</a>
         <a href="{% url 'comments' %}">Відгуки</a>
+        <a href="{% url 'projects' %}">Проекти</a>
         {% if user.is_authenticated %}
         <span class="nav-user">Привіт, {{ user.username }}</span>
         <form method="post" action="{% url 'logout' %}" class="nav-form">

@@ -2778,4 +2778,99 @@ button.btn {
     #categories li {
         color: var(--green-200);
     }
-}   
+}
+/* Пагінація */
+main nav.pagination {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 28px 0 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    animation: none;
+}
+
+    main nav.pagination::after {
+        display: none;
+    }
+
+    main nav.pagination a,
+    main nav.pagination .current {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 42px;
+        height: 42px;
+        padding: 0 14px;
+        color: var(--green-800);
+        font-weight: 700;
+        background: var(--card);
+        background-image: none;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        box-shadow: var(--shadow-sm);
+        transition: transform var(--fast) var(--ease), background var(--fast) var(--ease), color var(--fast) var(--ease);
+    }
+
+        main nav.pagination a:hover {
+            color: #ffffff;
+            background: linear-gradient(135deg, var(--green-500), var(--green-700));
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+    main nav.pagination .current {
+        color: #ffffff;
+        background: linear-gradient(135deg, var(--green-500), var(--green-900));
+        border-color: transparent;
+        box-shadow: 0 6px 16px rgba(12, 75, 51, 0.3);
+    }
+
+@media (prefers-color-scheme: dark) {
+    main nav.pagination a {
+        color: var(--green-200);
+    }
+}
+/* Меню: ім'я користувача і кнопка «Вийти» */
+body > nav .nav-user {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--nav-height);
+    padding: 0 8px 0 20px;
+    color: var(--green-200);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+body > nav .nav-form {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+}
+
+    body > nav .nav-form button {
+        padding: 8px 20px;
+        color: #ffffff;
+        font: inherit;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1.5px solid rgba(255, 255, 255, 0.55);
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background var(--fast) var(--ease), color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+    }
+
+        body > nav .nav-form button:hover {
+            color: var(--green-900);
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
